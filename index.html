@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ Thống Hỗ Trợ Dạy & Học Lập Trình Java</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">☕ JAVA E-LEARNING</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#" onclick="switchTab('intro')" id="nav-intro" class="active">Giới thiệu</a></li>
+                <li class="dropdown">
+                    <a href="#" onclick="switchTab('theory')" id="nav-theory">Các Chương Học Phần (1–8) ▾</a>
+                    <div class="dropdown-content">
+                        <a href="#" onclick="selectChapter(1)">Chương 1: Tổng quan & Cú pháp cơ bản</a>
+                        <a href="#" onclick="selectChapter(2)">Chương 2: Cấu trúc điều khiển & Mảng</a>
+                        <a href="#" onclick="selectChapter(3)">Chương 3: Lập trình Hướng đối tượng (OOP)</a>
+                        <a href="#" onclick="selectChapter(4)">Chương 4: Xử lý Ngoại lệ & Tập tin</a>
+                        <a href="#" onclick="selectChapter(5)">Chương 5: Collections & Generics</a>
+                        <a href="#" onclick="selectChapter(6)">Chương 6: Chuỗi & Regex</a>
+                        <a href="#" onclick="selectChapter(7)">Chương 7: Đa luồng (Multithreading)</a>
+                        <a href="#" onclick="selectChapter(8)">Chương 8: JDBC & Kết nối CSDL</a>
+                    </div>
+                </li>
+                <li><a href="#" onclick="switchTab('practice')" id="nav-practice">Bài tập Thực hành & Thi</a></li>
+                <li><a href="trangchu27.html" class="btn-back-home">Về Trang Chủ 27</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- 1. TRANG GIỚI THIỆU -->
+        <section id="tab-intro" class="tab-content active">
+            <div class="hero-banner">
+                <h1>Nền Tảng Hỗ Trợ Dạy Học & Chấm Điểm Trực Tuyến Môn Lập Trình Java</h1>
+                <p>Hệ thống gồm 8 chương bài giảng trọng tâm, kho bài tập 4 cấp độ từ Dễ đến Nâng cao kèm lời giải mẫu, cùng khu vực Kiểm tra/Thi phân quyền Giáo viên & Sinh viên.</p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary" onclick="selectChapter(1)">Bắt đầu học Lý thuyết</button>
+                    <button class="btn btn-secondary" onclick="switchTab('practice')">Vào Khu vực Thực hành / Thi</button>
+                </div>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>📚 8 Chương & 4 Mức bài tập</h3>
+                    <p>Đầy đủ 8 chương Java từ cơ bản đến Collections, Regex, Đa luồng và JDBC; mỗi chương có 4 bài theo mức độ kèm lời giải chi tiết.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>👨‍🏫 Phân quyền Giáo viên</h3>
+                    <p>Tạo đề bài, thiết lập 5 bộ Test Case (mỗi test đúng = 2 điểm), lưu vào LocalStorage và giao đề cho sinh viên.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>💻 Chấm điểm trực tiếp</h3>
+                    <p>Sinh viên nhập Họ tên, Mã SV, chọn Kiểm tra (1 bài) hoặc Thi (2–3 bài), nộp lời giải và nhận điểm ngay.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. LÝ THUYẾT & 4 MỨC BÀI TẬP (CHƯƠNG 1 - 8) -->
+        <section id="tab-theory" class="tab-content">
+            <div class="chapter-layout">
+                <aside class="chapter-sidebar">
+                    <h3>Danh mục 8 Chương</h3>
+                    <button class="chap-btn active" onclick="selectChapter(1)" id="btn-chap-1">Chương 1: Cơ bản về Java</button>
+                    <button class="chap-btn" onclick="selectChapter(2)" id="btn-chap-2">Chương 2: Vòng lặp & Mảng</button>
+                    <button class="chap-btn" onclick="selectChapter(3)" id="btn-chap-3">Chương 3: Lập trình OOP</button>
+                    <button class="chap-btn" onclick="selectChapter(4)" id="btn-chap-4">Chương 4: Exception & File</button>
+                    <button class="chap-btn" onclick="selectChapter(5)" id="btn-chap-5">Chương 5: Collections</button>
+                    <button class="chap-btn" onclick="selectChapter(6)" id="btn-chap-6">Chương 6: String & Regex</button>
+                    <button class="chap-btn" onclick="selectChapter(7)" id="btn-chap-7">Chương 7: Đa luồng</button>
+                    <button class="chap-btn" onclick="selectChapter(8)" id="btn-chap-8">Chương 8: JDBC & CSDL</button>
+                </aside>
+                <div class="chapter-main" id="chapter-content-area"></div>
+            </div>
+        </section>
+
+        <!-- 3. THỰC HÀNH: PHÂN QUYỀN GV & SV -->
+        <section id="tab-practice" class="tab-content">
+            <div class="role-bar">
+                <span>Chọn vai trò:</span>
+                <button class="role-btn active" id="role-student-btn" onclick="switchRole('student')">🎓 Sinh viên (Kiểm tra / Thi)</button>
+                <button class="role-btn" id="role-teacher-btn" onclick="switchRole('teacher')">👨‍🏫 Giáo viên (Tạo đề & Bộ Test)</button>
+            </div>
+
+            <div id="teacher-panel" class="role-panel" style="display: none;">
+                <div class="panel-header">
+                    <h2>Quản Lý Đề Bài & Bộ Test (LocalStorage)</h2>
+                    <p>Mỗi bài tập có 5 bộ Test Case; mỗi test đúng được <strong>2 điểm</strong>.</p>
+                    <p class="hint">Mã Java được gửi qua Netlify Function đến dịch vụ Java Runner (Piston), biên dịch và chạy lần lượt 5 bộ test. Khi triển khai, hãy kiểm tra dịch vụ runner còn hoạt động và tuân thủ giới hạn sử dụng.</p>
+                </div>
+
+                <div class="teacher-grid">
+                    <form id="create-problem-form" class="card form-card" onsubmit="saveNewProblem(event)">
+                        <h3>+ Thêm Bài Tập Mới</h3>
+                        <div class="form-group">
+                            <label>Tên bài tập:</label>
+                            <input type="text" id="prob-title" required placeholder="VD: Đếm số nguyên tố trong mảng">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Mức độ:</label>
+                                <select id="prob-level">
+                                    <option value="Dễ">Mức 1: Dễ</option>
+                                    <option value="Trung bình">Mức 2: Trung bình</option>
+                                    <option value="Khó">Mức 3: Khó</option>
+                                    <option value="Nâng cao">Mức 4: Nâng cao</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Giao cho phần:</label>
+                                <select id="prob-type">
+                                    <option value="kiemtra">Phần Kiểm tra (1 bài)</option>
+                                    <option value="thi">Phần Thi (2–3 bài)</option>
+                                    <option value="both">Cả hai phần</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Mô tả đề bài:</label>
+                            <textarea id="prob-desc" rows="3" required placeholder="Nhập nội dung đề bài..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Từ khóa Java bắt buộc:</label>
+                            <input type="text" id="prob-keyword" required placeholder="VD: Scanner, ArrayList, Thread">
+                        </div>
+
+                        <h4>5 Bộ Test (Mỗi test đúng = 2 điểm):</h4>
+                        <div class="test-cases-inputs">
+                            <div class="tc-row"><span>Test 1:</span><input type="text" id="tc-in-1" placeholder="Input 1" required><input type="text" id="tc-out-1" placeholder="Output 1" required></div>
+                            <div class="tc-row"><span>Test 2:</span><input type="text" id="tc-in-2" placeholder="Input 2" required><input type="text" id="tc-out-2" placeholder="Output 2" required></div>
+                            <div class="tc-row"><span>Test 3:</span><input type="text" id="tc-in-3" placeholder="Input 3" required><input type="text" id="tc-out-3" placeholder="Output 3" required></div>
+                            <div class="tc-row"><span>Test 4:</span><input type="text" id="tc-in-4" placeholder="Input 4" required><input type="text" id="tc-out-4" placeholder="Output 4" required></div>
+                            <div class="tc-row"><span>Test 5:</span><input type="text" id="tc-in-5" placeholder="Input 5" required><input type="text" id="tc-out-5" placeholder="Output 5" required></div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary full-width">Lưu Bài Tập Vào LocalStorage</button>
+                    </form>
+
+                    <div class="card">
+                        <h3>📋 Kho Đề Đã Tạo & Giao Đề</h3>
+                        <p class="hint">Tích chọn các bài tập để giao cho sinh viên. Danh sách mặc định có 3 bài mẫu; dữ liệu được lưu trong LocalStorage của trình duyệt này.</p>
+                        <div id="teacher-problem-list" class="problem-list"></div>
+                        <button class="btn btn-secondary full-width" onclick="assignExamToStudents()">Cập Nhật & Giao Đề</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="student-panel" class="role-panel">
+                <div class="card student-setup-card">
+                    <h2>Cửa Sổ Kiểm Tra & Thi Thực Hành Java</h2>
+                    <div class="form-row three-cols">
+                        <div class="form-group">
+                            <label>Họ và tên (*):</label>
+                            <input type="text" id="sv-name" placeholder="Nhập họ tên...">
+                        </div>
+                        <div class="form-group">
+                            <label>Mã số SV (*):</label>
+                            <input type="text" id="sv-id" placeholder="Nhập MSSV...">
+                        </div>
+                        <div class="form-group">
+                            <label>Chọn Phần (*):</label>
+                            <select id="exam-mode" onchange="renderStudentProblemSelector()">
+                                <option value="kiemtra">Kiểm tra (Chọn 1 bài)</option>
+                                <option value="thi">Thi (Chọn 2 đến 3 bài)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="problem-selection-box">
+                        <h4 id="selection-instruction"></h4>
+                        <div id="student-available-problems" class="checkbox-grid"></div>
+                        <button class="btn btn-primary" onclick="startCodingSession()">Bắt Đầu Làm Bài</button>
+                    </div>
+                </div>
+
+                <div id="coding-workspace" style="display: none;">
+                    <div id="active-problems-container"></div>
+                    <div class="submit-bar">
+                        <button class="btn btn-success btn-lg" onclick="submitAndGrade()">🚀 Nộp Bài & Chấm Điểm</button>
+                    </div>
+                </div>
+
+                <div id="grading-result-box" class="card result-card" style="display: none;"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
